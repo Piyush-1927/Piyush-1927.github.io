@@ -42,6 +42,8 @@ if not isinstance(e, dict) or set(e) != {"target", "verify_token"}:
 tok = e["verify_token"]
 if not isinstance(tok, str) or not tok.strip():
     fail("verify_token must be a non-empty string")
+if not tok.startswith(name + ":") or len(tok) < len(name) + 9:
+    fail("verify_token must be '<name>:<at least 8 characters>'")
 u = urlparse(e["target"]) if isinstance(e["target"], str) else None
 if not u or u.scheme != "https" or not u.hostname:
     fail("target must be an https URL")

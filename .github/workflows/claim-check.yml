@@ -23,3 +23,11 @@ jobs:
           git fetch origin "pull/$PR/head:pr"
           python3 .github/check_claim.py
           gh pr merge "$PR" --squash
+          git fetch -q origin main
+          git checkout -q -B main origin/main
+          python3 .github/add_status.py
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "registry: set status for new claims"
+          git push -q origin main
