@@ -1,0 +1,19 @@
+name: add-status
+on:
+  push:
+    branches: [main]
+    paths: [registry.json]
+permissions:
+  contents: write
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/add_status.py
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "registry: set status for new claims"
+          git push

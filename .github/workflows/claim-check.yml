@@ -1,0 +1,25 @@
+name: claim-check
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check claim and merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          [ "${AUTHOR,,}" = "${OWNER,,}" ] && exit 0
+          git fetch origin "pull/$PR/head:pr"
+          python3 .github/check_claim.py
+          gh pr merge "$PR" --squash
