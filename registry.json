@@ -10,6 +10,8 @@
   },
   "notes.dev.world": {
     "target": "https://neonblade-2108.github.io/",
-    "verify_token": "notes.dev.world:abc12345"
+    "verify_token": "notes.dev.world:abc12345",
+    "status": "confirmation",
+    "verified": false
   }
 }
