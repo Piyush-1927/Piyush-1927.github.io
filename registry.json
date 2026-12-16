@@ -8,9 +8,9 @@
   "dev.soon.world": {
     "status": "to_be_launched"
   },
-  "notes.dev.world": {
+  "dev.notes.world": {
     "target": "https://neonblade-2108.github.io/",
-    "verify_token": "notes.dev.world:abc12345",
+    "verify_token": "dev.notes.world:abc12345",
     "status": "active",
     "verified": false
   }
