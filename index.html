@@ -1,1 +1,411 @@
-<h1>Zanka test site</h1>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Zanka</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--mut:#475569;--card:#fff;--line:#e2e8f0;--soft:#eef2ff;--z:#4f46e5;--zl:#6366f1;--a:#0ea5e9;--ok:#059669;--warn:#d97706;--bad:#e11d48;--glass:rgba(255,255,255,.78);--pc:99,102,241}
+html.dark{--bg:#020617;--fg:#f1f5f9;--mut:#94a3b8;--card:#0f172a;--line:#1e293b;--soft:#1e1b4b;--z:#818cf8;--zl:#6366f1;--a:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--glass:rgba(2,6,23,.78);--pc:129,140,248}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--zl);outline-offset:3px;border-radius:8px}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.grad{background:linear-gradient(90deg,var(--z),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:16px;font-weight:600;transition:.2s}
+.btn.main{color:#fff;background:linear-gradient(90deg,#4f46e5,#0ea5e9);box-shadow:0 10px 28px -8px rgba(99,102,241,.55)}
+.btn.main:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--glass);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--zl)}
+header{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(12px);background:var(--glass);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.3rem}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6366f1,#0ea5e9);box-shadow:0 8px 20px -6px rgba(99,102,241,.6)}
+nav{display:flex;gap:30px;font-size:.92rem;font-weight:500;color:var(--mut)}
+nav a:hover{color:var(--z)}
+.tools{display:flex;gap:10px;align-items:center}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);font-size:18px}
+#menuBtn{display:none}
+#drawer{display:none;padding:8px 20px 18px;border-top:1px solid var(--line)}
+#drawer a{display:block;padding:12px 8px;font-weight:500}
+@media(max-width:820px){nav,.tools .btn{display:none}#menuBtn{display:grid}#drawer.open{display:block}}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.glow{position:absolute;width:380px;height:380px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none}
+.hero .wrap{position:relative;text-align:center;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:.85rem;font-weight:500;color:var(--z);margin-bottom:26px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 var(--a);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:700;margin-bottom:22px}
+.lead{max-width:660px;margin:0 auto 34px;font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--mut)}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:46px}
+.addr{max-width:700px;margin:0 auto;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 24px 60px -24px rgba(79,70,229,.45)}
+.url{display:flex;flex-wrap:wrap;align-items:center;font:600 clamp(1rem,3.4vw,1.5rem)/1.2 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;padding:10px 8px;background:var(--bg);border-radius:12px}
+.url .lock{font-size:18px;color:var(--ok);margin-right:10px}
+.seg{padding:6px 8px;border-radius:8px;border-bottom:2px solid transparent;transition:.2s}
+.seg:hover,.seg.on{background:var(--soft);border-color:var(--zl);color:var(--z)}
+.sep{color:var(--mut)}
+#segInfo{padding:14px 8px 4px;font-size:.95rem;color:var(--mut);min-height:84px}
+#segInfo b{color:var(--fg)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:700px;margin:40px auto 0;padding-top:28px;border-top:1px solid var(--line);font-size:.92rem;color:var(--mut)}
+.facts b{display:block;font:700 1.05rem "Space Grotesk",Inter,sans-serif;color:var(--fg);margin-bottom:2px}
+@media(max-width:600px){.facts{grid-template-columns:1fr;text-align:center}}
+section.sec{padding:88px 0}
+.head{max-width:680px;margin:0 auto 46px;text-align:center}
+.head h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:12px}
+.head p{color:var(--mut)}
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:start}
+.prose p{margin-bottom:18px;color:var(--mut);max-width:62ch}
+.prose p:first-child{font-size:1.15rem;color:var(--fg)}
+.prose strong{color:var(--fg)}
+.parts{display:grid;gap:14px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.part h3{font-size:1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.part h3 svg{color:var(--z);font-size:20px}
+.part p{font-size:.92rem;color:var(--mut)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.tabs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border-radius:18px;background:var(--soft);border:1px solid var(--line);margin-top:26px}
+.tabs button{padding:9px 18px;border-radius:12px;font-size:.9rem;font-weight:500;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--z);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.win{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.win .t{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:.8rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+.win .t i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.win .b{padding:26px 22px;min-height:190px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:14px}
+.good{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.mid{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.none{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.win .b h3{font-size:1.2rem;margin-bottom:8px}
+.win .b p{font-size:.92rem;color:var(--mut)}
+.trust h3.big{font-size:1.5rem;margin-bottom:12px}
+.trust ul{list-style:none;padding:0;display:grid;gap:10px;color:var(--mut)}
+.trust li{display:flex;gap:10px}
+.trust li svg{margin-top:5px;color:var(--z)}
+@media(max-width:820px){.trust{grid-template-columns:1fr;padding:22px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;transition:.25s;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.card:hover{transform:translateY(-4px);border-color:var(--zl);box-shadow:0 20px 40px -20px rgba(79,70,229,.4)}
+.card .ib{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--z);font-size:22px;margin-bottom:20px;transition:.25s}
+.card:hover .ib{background:var(--zl);color:#fff}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{font-size:.93rem;color:var(--mut)}
+.more{font-size:.82rem;font-weight:600;color:var(--z)}
+.steps{max-width:720px;margin:0 auto;list-style:none;padding:0;counter-reset:s;position:relative}
+.steps li{counter-increment:s;position:relative;padding:0 0 30px 64px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 1rem "Space Grotesk",sans-serif;color:#fff;background:linear-gradient(135deg,#6366f1,#0ea5e9);z-index:1}
+.steps li:after{content:"";position:absolute;left:20px;top:44px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child:after{display:none}
+.steps h3{font-size:1.15rem;margin-bottom:4px}
+.steps p{color:var(--mut);font-size:.95rem}
+.steps code,.prose code,.win code,.modal code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:2px 7px;border-radius:6px;color:var(--z)}
+.try{border-radius:30px;padding:clamp(26px,5vw,60px);color:#e2e8f0;background:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#0f172a);border:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;box-shadow:0 30px 70px -30px rgba(30,27,75,.9)}
+.try h2{font-size:clamp(1.7rem,4vw,2.4rem);color:#fff;margin-bottom:14px}
+.try p{color:#cbd5e1;margin-bottom:22px}
+.try .btn.light{background:#fff;color:#0f172a}
+.try .note{font-size:.85rem;color:#94a3b8;margin:14px 0 0}
+.flow{background:rgba(2,6,23,.7);border:1px solid #1e293b;border-radius:20px;padding:24px}
+.flow h3{font-size:1rem;color:#fff;margin-bottom:16px}
+.flow ol{list-style:none;padding:0;display:grid;gap:12px;font-size:.92rem}
+.flow li{display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid transparent;color:#cbd5e1;transition:.3s}
+.flow li.on{border-color:#38bdf8;background:rgba(56,189,248,.08);color:#fff}
+.flow li span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:#1e293b}
+@media(max-width:860px){.try{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px;color:var(--mut);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.foot nav{gap:22px}
+.small{margin-top:22px;font-size:.82rem;text-align:center}
+.mask{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px;background:rgba(2,6,23,.7);backdrop-filter:blur(4px)}
+.mask.open{display:grid}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:26px;max-width:520px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal h3{font-size:1.5rem;margin-bottom:10px}
+.modal p{color:var(--mut);margin-bottom:18px}
+.know{padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line);margin-bottom:22px;font-size:.92rem}
+.know b{display:block;margin-bottom:4px}
+.modal .end{display:flex;justify-content:flex-end}
+.modal .btn{padding:10px 22px;border-radius:12px;background:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="bar">
+   <a href="#home" class="brand"><span class="logo">Z</span><span>Zanka<span class="grad"> Network</span></span></a>
+   <nav>
+    <a href="#about">What is Zanka</a><a href="#trust">Trust</a><a href="#features">Features</a><a href="#publish">Publish</a>
+   </nav>
+   <div class="tools">
+    <button class="ico" id="theme" aria-label="Switch between dark and light theme"></button>
+    <a href="#try" class="btn main" style="padding:10px 20px;font-size:.9rem">Try a site</a>
+    <button class="ico" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div id="drawer"><a href="#about">What is Zanka</a><a href="#trust">Trust</a><a href="#features">Features</a><a href="#publish">Publish</a><a href="#try">Try a site</a></div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <div class="glow" style="top:18%;left:12%;background:#6366f1"></div>
+ <div class="glow" style="bottom:12%;right:12%;background:#0ea5e9"></div>
+ <div class="wrap">
+  <div class="pill"><span class="dot"></span>You are reading this inside the Zanka Browser</div>
+  <h1>Welcome to <span class="grad">Zanka</span></h1>
+  <p class="lead">Zanka is a small web where every address is approved by a person before it works. Names are short and readable, and your browser tells you what it knows about a site before you open it.</p>
+  <div class="cta">
+   <a href="#about" class="btn main">What is Zanka?</a>
+   <a href="#try" class="btn ghost">Open a test site</a>
+  </div>
+
+  <div class="addr">
+   <div class="url" role="group" aria-label="Parts of a Zanka address">
+    <svg class="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <button class="seg" data-k="scheme">zanka://</button><button class="seg on" data-k="type">dev</button><span class="sep">.</span><button class="seg" data-k="name">notes</button><span class="sep">.</span><button class="seg" data-k="region">world</button>
+   </div>
+   <div id="segInfo" aria-live="polite"></div>
+  </div>
+
+  <div class="facts">
+   <div><b>Approved by hand</b>A person reviews every name.</div>
+   <div><b>Opens over https</b>Sites load as secure sites.</div>
+   <div><b>Asks before risk</b>Unverified sites wait for you.</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="about">
+ <div class="wrap">
+  <div class="head"><h2>What Zanka is</h2><p>Three parts that work together: a browser, a registry and the sites themselves.</p></div>
+  <div class="about">
+   <div class="prose">
+    <p>On the normal web, anyone can buy a name and nobody checks who is behind it. Zanka takes a smaller and slower approach, where a name only works once someone has looked at it and said yes.</p>
+    <p>A Zanka address starts with <code>zanka://</code>. When you press Enter, the Zanka Browser looks the name up in the <strong>registry</strong>, a public list of approved names. The registry points to the site that owns the name, and the browser opens that site over https.</p>
+    <p>If the name is in the registry but the browser could not confirm who runs it, you see a warning page first and nothing is requested until you choose to continue. If the name is not in the registry at all, you get a page that says so instead of a list of search results.</p>
+    <p>The browser is built on Firefox, with telemetry, studies, ads and sponsored content switched off. Zanka is an independent project and is not made by or connected to Mozilla.</p>
+   </div>
+   <div class="parts">
+    <div class="part"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>The Zanka Browser</h3><p>Understands <code>zanka://</code> addresses, checks the registry and shows how much it trusts each site.</p></div>
+    <div class="part"><h3><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>The registry</h3><p>A public list of names and the sites they belong to. Changes are proposed openly and approved by hand.</p></div>
+    <div class="part"><h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Zanka sites</h3><p>Ordinary websites served over https from any host, with a Zanka name that points to them.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="trust" style="padding-top:20px">
+ <div class="wrap">
+  <div class="head"><h2>What you see when you open a site</h2><p>The browser tells you where a site stands before it loads. Pick a case to see it.</p>
+   <div class="tabs" role="tablist" aria-label="Site status">
+    <button role="tab" aria-selected="true" data-t="0">Verified</button><button role="tab" aria-selected="false" data-t="1">Unverified</button><button role="tab" aria-selected="false" data-t="2">Not registered</button>
+   </div>
+  </div>
+  <div class="trust">
+   <div class="win" aria-live="polite"><div class="t"><i></i><i></i><i></i><span id="wurl"></span></div><div class="b" id="wbody"></div></div>
+   <div><h3 class="big" id="tt"></h3><ul id="tl"></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="features">
+ <div class="wrap">
+  <div class="head"><h2>What it gives you</h2><p>Filter by what you want to do. Select a card for the details.</p>
+   <div class="tabs" id="filters">
+    <button aria-selected="true" data-f="all">All</button><button aria-selected="false" data-f="browse">Browsing</button><button aria-selected="false" data-f="publish">Publishing</button><button aria-selected="false" data-f="privacy">Privacy</button>
+   </div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="sec" id="publish">
+ <div class="wrap">
+  <div class="head"><h2>Put your own site on Zanka</h2><p>Getting a name takes five steps, and the last one is a person saying yes.</p></div>
+  <ol class="steps">
+   <li><h3>Pick a name</h3><p>Names read as <code>type.name.region</code>, like <code>dev.notes.world</code>. Choose a name that tells people what the site is.</p></li>
+   <li><h3>Put your site online over https</h3><p>Use any host that serves https, such as GitHub Pages. Zanka does not host sites for you.</p></li>
+   <li><h3>Propose your name in the registry</h3><p>Open a pull request that adds your name and the address of your site. Everything is public, so anyone can see what you asked for.</p></li>
+   <li><h3>Wait for review</h3><p>A person checks that the name is free, is not reserved and matches your site. Your name will not work before this is done.</p></li>
+   <li><h3>Open your address</h3><p>Once approved, type <code>zanka://</code> followed by your name in the Zanka Browser, and your site opens.</p></li>
+  </ol>
+  <div style="text-align:center;margin-top:10px"><a class="btn main" id="registry" href="https://github.com/Piyush-1927/Piyush-1927.github.io" target="_blank" rel="noopener">Open the registry</a></div>
+ </div>
+</section>
+
+<section class="sec" id="try" style="padding-top:20px">
+ <div class="wrap">
+  <div class="try">
+   <div>
+    <h2>Try a Zanka site</h2>
+    <p>Copy this address, paste it into the address bar of the Zanka Browser and press Enter. The site is registered but unverified, so you will see the warning page first.</p>
+    <button class="btn light" id="copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span id="copyTxt">Copy zanka://dev.notes.world</span></button>
+    <p class="note">Other browsers do not know <code>zanka://</code> and will not open this address.</p>
+   </div>
+   <div class="flow">
+    <h3>What happens when you press Enter</h3>
+    <ol id="flow">
+     <li><span>1</span>The browser reads the name in your address.</li>
+     <li><span>2</span>It looks the name up in the registry.</li>
+     <li><span>3</span>It checks whether the site is verified.</li>
+     <li><span>4</span>It opens the site, or shows a page that explains why not.</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <a href="#home" class="brand" style="font-size:1.1rem"><span class="logo" style="width:34px;height:34px;border-radius:10px">Z</span>Zanka</a>
+   <nav><a href="#about">What is Zanka</a><a href="#trust">Trust</a><a href="#features">Features</a><a href="#publish">Publish</a></nav>
+  </div>
+  <p class="small">&copy; <span id="yr"></span> Zanka. An independent project, not affiliated with Mozilla.</p>
+ </div>
+</footer>
+
+<div class="mask" id="mask" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="modal">
+  <div class="row"><div class="ico" id="mi"></div><button class="ico" id="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <h3 id="mt"></h3><p id="md"></p>
+  <div class="know"><b>Good to know</b><span id="mk"></span></div>
+  <div class="end"><button class="btn" id="mc">Close</button></div>
+ </div>
+</div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+var I={
+ globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+ alert:'<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+ key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>',
+ cloud:'<svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/></svg>',
+ eye:'<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9 9 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.5 7.5C4 9.3 3 12 3 12s4 6 9 6a9 9 0 0 0 3.3-.6"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ chk:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'
+};
+
+/* theme */
+var tb=$('#theme');
+function setTheme(d){root.classList.toggle('dark',d);tb.innerHTML=d?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>'}
+var saved=null;try{saved=localStorage.getItem('zanka-theme')}catch(e){}
+setTheme(saved!=='light');
+tb.onclick=function(){var d=!root.classList.contains('dark');setTheme(d);try{localStorage.setItem('zanka-theme',d?'dark':'light')}catch(e){}};
+
+/* mobile menu */
+var mb=$('#menuBtn'),dr=$('#drawer');
+mb.onclick=function(){var o=dr.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+$$('#drawer a').forEach(function(a){a.onclick=function(){dr.classList.remove('open')}});
+
+/* address parts */
+var seg={
+ scheme:'<b>zanka://</b> tells the browser this is a Zanka address, so it checks the registry instead of searching the web.',
+ type:'<b>dev</b> is the type. It says what kind of site this is, so a name tells you something before you open it.',
+ name:'<b>notes</b> is the name. It is unique, and it only works after a person has approved it in the registry.',
+ region:'<b>world</b> is the region. It says which part of the network the name belongs to. <b>world</b> is the global one.'
+};
+var info=$('#segInfo');
+function showSeg(k){$$('.seg').forEach(function(s){s.classList.toggle('on',s.dataset.k===k)});info.innerHTML=seg[k]}
+$$('.seg').forEach(function(s){s.onclick=function(){showSeg(s.dataset.k)};s.onmouseenter=function(){showSeg(s.dataset.k)}});
+showSeg('type');
+
+/* trust tabs */
+var T=[
+ {u:'zanka://welcome.zanka.world',b:'<span class="badge good">'+I.chk+' Verified</span><h3>Welcome to Zanka</h3><p>The site loads straight away, like any normal page.</p>',
+  h:'Verified sites open right away',l:['The name is in the registry and the site checks out.','The page loads over https and counts as a secure site.','Nothing extra to click.']},
+ {u:'zanka://dev.notes.world',b:'<span class="badge mid">'+I.alert+' Unverified</span><h3>Check before you continue</h3><p>This name is registered, but the browser could not confirm who runs it. No request has been made yet.</p>',
+  h:'Unverified sites wait for you',l:['The name is in the registry, but its identity is not confirmed.','The browser stops on a warning page and sends no request to the site.','Select Continue to open it. Your choice lasts until you close the browser.']},
+ {u:'zanka://dev.nothing.world',b:'<span class="badge none">'+I.alert+' Not registered</span><h3>This name is not registered</h3><p>Nobody has claimed <code>dev.nothing.world</code> yet. You can check the spelling or claim it yourself.</p>',
+  h:'Names that do not exist say so',l:['The name is not in the registry.','You get a page that explains this, not search results.','Anyone can propose the name in the registry.']}
+];
+function showT(i){
+ $$('[data-t]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t==i)});
+ $('#wurl').textContent=T[i].u;$('#wbody').innerHTML=T[i].b;$('#tt').textContent=T[i].h;
+ $('#tl').innerHTML=T[i].l.map(function(x){return '<li>'+I.chk+'<span>'+x+'</span></li>'}).join('');
+}
+$$('[data-t]').forEach(function(b){b.onclick=function(){showT(b.dataset.t)}});showT(0);
+
+/* feature cards */
+var S=[
+ {c:'browse',i:'globe',t:'Open sites by name',s:'Type a short name and the browser finds the site for you.',d:'Type zanka:// and a name, such as zanka://dev.notes.world. The browser looks the name up in the registry and opens the site it points to, so you never need to know where the site is hosted.',k:'Zanka addresses only work in the Zanka Browser.'},
+ {c:'browse',i:'alert',t:'Warnings that explain',s:'Pages that say what is wrong and what you can do.',d:'If a name is unverified or not registered, the browser shows a page that says exactly that. It does not guess and it does not send you to a search engine.',k:'The warning page for unverified sites is the browser\'s own page, not the site\'s.'},
+ {c:'publish',i:'key',t:'Claim a name',s:'Propose your name in the open and have it approved by a person.',d:'Names are added to the registry by pull request. A person reviews each one, checks that it is free and not reserved, and approves it only if it fits.',k:'Some names are reserved for Zanka itself, such as zanka://home.'},
+ {c:'publish',i:'cloud',t:'Host it anywhere',s:'Any https host works. Zanka does not host your site.',d:'Your site stays where it is. The registry only stores the name and the address it points to, so you can move hosts later by updating that one entry.',k:'The site must be served over https to be approved.'},
+ {c:'privacy',i:'eye',t:'No telemetry',s:'Built on Firefox with tracking switched off.',d:'The Zanka Browser has telemetry, studies, ads and sponsored content turned off, and removes the Mozilla services that need them.',k:'Some Firefox features still contact Mozilla servers, such as the New Tab wallpapers. These are being reviewed one by one.'},
+ {c:'privacy',i:'lock',t:'Nothing sent before you agree',s:'Unverified sites get no request until you continue.',d:'When a site is unverified, the browser stops before it contacts the site at all. Only after you select Continue does the page load.',k:'Your choice is forgotten when you close the browser.'}
+];
+var grid=$('#grid');
+function cards(f){
+ grid.innerHTML='';
+ S.filter(function(x){return f==='all'||x.c===f}).forEach(function(x){
+  var b=document.createElement('button');b.className='card';
+  b.innerHTML='<div><div class="ib">'+I[x.i]+'</div><h3>'+x.t+'</h3><p>'+x.s+'</p></div><span class="more">Read more</span>';
+  b.onclick=function(){openM(x)};grid.appendChild(b);
+ });
+}
+$$('#filters button').forEach(function(b){b.onclick=function(){$$('#filters button').forEach(function(o){o.setAttribute('aria-selected',o===b)});cards(b.dataset.f)}});
+cards('all');
+
+/* modal */
+var mask=$('#mask'),last=null;
+function openM(x){last=document.activeElement;$('#mi').innerHTML=I[x.i];$('#mt').textContent=x.t;$('#md').textContent=x.d;$('#mk').textContent=x.k;mask.classList.add('open');$('#mc').focus()}
+function closeM(){mask.classList.remove('open');if(last)last.focus()}
+$('#mx').onclick=closeM;$('#mc').onclick=closeM;
+mask.onclick=function(e){if(e.target===mask)closeM()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mask.classList.contains('open'))closeM()});
+
+/* copy */
+$('#copy').onclick=function(){
+ var t='zanka://dev.notes.world',l=$('#copyTxt');
+ function done(){l.textContent='Copied';setTimeout(function(){l.textContent='Copy '+t},2000)}
+ function fb(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){l.textContent=t}document.body.removeChild(i)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb();
+};
+
+/* flow highlight */
+var fl=$$('#flow li'),fi=0,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){fl.forEach(function(x,i){x.classList.toggle('on',i===fi)});fi=(fi+1)%fl.length}
+tick();if(!rm)setInterval(tick,1800);
+
+$('#yr').textContent=new Date().getFullYear();
+
+/* hero canvas */
+var cv=$('#cv'),cx=cv.getContext('2d'),P=[],ptr={x:null,y:null};
+function size(){var r=cv.parentElement.getBoundingClientRect();cv.width=r.width;cv.height=r.height;
+ var n=Math.min(80,Math.max(30,Math.floor(cv.width*cv.height/15000)));P=[];
+ for(var i=0;i<n;i++)P.push({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,r:Math.random()*2+1.2});}
+function frame(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ var c=getComputedStyle(root).getPropertyValue('--pc');
+ P.forEach(function(p){
+  if(!rm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+  if(ptr.x!==null){var dx=ptr.x-p.x,dy=ptr.y-p.y,d=Math.sqrt(dx*dx+dy*dy);if(d<140&&d>0){var f=(140-d)/140;p.x-=dx/d*f*1.8;p.y-=dy/d*f*1.8}}}
+  cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fillStyle='rgba('+c+',.7)';cx.fill();
+ });
+ for(var a=0;a<P.length;a++)for(var b=a+1;b<P.length;b++){
+  var dx=P[a].x-P[b].x,dy=P[a].y-P[b].y,d=Math.sqrt(dx*dx+dy*dy);
+  if(d<130){cx.strokeStyle='rgba('+c+','+(1-d/130)*.35+')';cx.beginPath();cx.moveTo(P[a].x,P[a].y);cx.lineTo(P[b].x,P[b].y);cx.stroke()}
+ }
+ if(!rm)requestAnimationFrame(frame);
+}
+cv.onmousemove=function(e){var r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top};
+cv.onmouseleave=function(){ptr.x=null};
+addEventListener('resize',function(){size();if(rm)frame()});
+size();frame();
+tb.addEventListener('click',function(){if(rm)setTimeout(frame,0)});
+})();
+</script>
+</body>
+</html>

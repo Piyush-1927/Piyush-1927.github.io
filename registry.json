@@ -1,10 +1,4 @@
 {
-  "dev.mytest.world": {
-    "target": "https://piyush-1927.github.io/",
-    "verify_token": "test-token-123",
-    "status": "active",
-    "verified": true
-  },
   "dev.soon.world": {
     "status": "to_be_launched"
   },
@@ -13,5 +7,11 @@
     "verify_token": "dev.notes.world:abc12345",
     "status": "active",
     "verified": false
+  },
+  "welcome.zanka.world": {
+    "target": "https://piyush-1927.github.io/",
+    "verify_token": "welcome.zanka.world:z7k2m9qx4v",
+    "status": "active",
+    "verified": true
   }
 }
